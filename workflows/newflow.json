@@ -1,0 +1,67 @@
+{
+    "name": "Lovable Form → Email",
+    "nodes": [
+      {
+        "parameters": {
+          "path": "contact-form",
+          "responseCode": 200,
+          "options": {
+            "responseMode": "lastNode"
+          }
+        },
+        "id": "Webhook_1",
+        "name": "Webhook",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 1,
+        "position": [ -40, 300 ]
+      },
+      {
+        "parameters": {
+          "fromEmail": "noreply@yourdomain.com",
+          "toEmail": "={\"email\": \"{{$json.email}}\"}",
+          "subject": "New Contact Form Submission from {{$json.name}}",
+          "text": "You have received a new message from your contact form:\n\nName: {{$json.name}}\nEmail: {{$json.email}}\nMessage: {{$json.message}}\n\nSubmitted at: {{$now}}",
+          "html": "<h2>New Contact Form Submission</h2><p>You have received a new message from your contact form:</p><ul><li><strong>Name:</strong> {{$json.name}}</li><li><strong>Email:</strong> {{$json.email}}</li><li><strong>Message:</strong> {{$json.message}}</li></ul><p><em>Submitted at: {{$now}}</em></p>"
+        },
+        "id": "EmailSend_1",
+        "name": "Email Send",
+        "type": "n8n-nodes-base.emailSend",
+        "typeVersion": 2,
+        "position": [ 240, 300 ],
+        "credentials": {
+          "smtp": {
+            "id": "<add-in-editor>",
+            "name": "<add-in-editor>"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "responseBody": "={\"ok\": true, \"message\": \"Email sent successfully\"}",
+          "responseCode": 200,
+          "options": {}
+        },
+        "id": "Respond_1",
+        "name": "Respond to Webhook",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1,
+        "position": [ 520, 300 ]
+      }
+    ],
+    "connections": {
+      "Webhook": {
+        "main": [ [ { "node": "Email Send", "type": "main", "index": 0 } ] ]
+      },
+      "Email Send": {
+        "main": [ [ { "node": "Respond to Webhook", "type": "main", "index": 0 } ] ]
+      }
+    },
+    "pinData": {},
+    "meta": {
+      "instanceId": ""
+    },
+    "settings": {
+      "saveExecutionProgress": true
+    },
+    "staticData": null
+  }

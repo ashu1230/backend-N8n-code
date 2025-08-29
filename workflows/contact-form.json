@@ -1,0 +1,99 @@
+{
+  "name": "contact-form",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "contact-form",
+        "httpMethod": "POST",
+        "responseMode": "lastNode",
+        "responseCode": 200,
+        "options": {}
+      },
+      "id": "d64ce6d1-b2d4-4b0e-abd5-f23df9275efe",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        128,
+        48
+      ],
+      "webhookId": "365c4057-85ec-475a-bda7-ad9813561132"
+    },
+    {
+      "parameters": {
+        "fromEmail": "mauryaashutosh666@gmail.com",
+        "toEmail": "{{$json.body.email}}",
+        "subject": "New Contact Form Submission from {{$json.body.name}}",
+        "text": "You have received a new message from your contact form:\n\nName: {{$json.body.name}}\nEmail: {{$json.body.email}}\nMessage: {{$json.body.message}}\n\nSubmitted at: {{$now}}",
+        "html": "<h2>New Contact Form Submission</h2><p>You have received a new message from your contact form:</p><ul><li><strong>Name:</strong> {{$json.body.name}}</li><li><strong>Email:</strong> {{$json.body.email}}</li><li><strong>Message:</strong> {{$json.body.message}}</li></ul><p><em>Submitted at: {{$now}}</em></p>",
+        "options": {}
+      },
+      "id": "d70851b8-c65a-4dc0-8312-e8de58ac288c",
+      "name": "Email Send",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2,
+      "position": [
+        416,
+        48
+      ],
+      "webhookId": "d29608f5-b6d8-4f74-bab3-9566721177e0",
+      "credentials": {
+        "smtp": {
+          "id": "zM4aB1OG4c8LI9eb",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "responseBody": "{\"ok\": true, \"message\": \"Email sent successfully\"}",
+        "responseCode": 200,
+        "options": {}
+      },
+      "id": "4e6e2053-055f-43bb-8d75-519b73c0db9e",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        688,
+        48
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Email Send",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Send": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "8975c050-e990-4e4e-a7a1-e3b9bd559bcd",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "98bbedd161916828ae3bd62870ddf61ae68fd1a329d1be8fa52a2028d68a652a"
+  },
+  "id": "hdiCoVdOvJsJb9pV",
+  "tags": []
+}

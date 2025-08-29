@@ -1,0 +1,75 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            },
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2c87aa1f-6f99-4149-a6c4-9ecc916e0fb0",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "fromEmail": "mauryaashutosh666@gmail.com",
+        "toEmail": "rawemail9@gmail.com",
+        "subject": "Test N8N",
+        "emailFormat": "text",
+        "text": "={{ message }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "67fe42bf-f265-4edb-9f5c-2cda060d8cdb",
+      "name": "Send email",
+      "webhookId": "6157a8c0-3b6d-4d25-b4fd-85c78f348fec",
+      "credentials": {
+        "smtp": {
+          "id": "zM4aB1OG4c8LI9eb",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1d631ca9-f2ce-47ae-a165-73d6a1788e1b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "98bbedd161916828ae3bd62870ddf61ae68fd1a329d1be8fa52a2028d68a652a"
+  },
+  "id": "2S8JrjOnGzYvYpEq",
+  "tags": []
+}
